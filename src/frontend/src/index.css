@@ -1,0 +1,209 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.625rem;
+
+    /* Luxe Brand Colors - OKLCH */
+    /* Gold #D4AF37 → L=0.737 C=0.148 H=82.5 */
+    --gold: 0.737 0.148 82.5;
+    /* Gold light #E4C84A → L=0.81 C=0.14 H=84 */
+    --gold-light: 0.81 0.14 84;
+    /* Gold dark #B8940F → L=0.63 C=0.155 H=78 */
+    --gold-dark: 0.63 0.155 78;
+
+    /* Near-black #111 → L=0.14 C=0 H=0 */
+    --luxe-dark: 0.14 0 0;
+    /* Deeper black #0B0B0C → L=0.1 C=0 H=0 */
+    --luxe-darker: 0.1 0 0;
+    /* Off-white #F2EFE7 → L=0.95 C=0.012 H=78 */
+    --luxe-offwhite: 0.95 0.012 78;
+    /* Muted text #B9B2A6 → L=0.73 C=0.015 H=72 */
+    --luxe-muted: 0.73 0.015 72;
+    /* Ivory card #F7F3EA → L=0.968 C=0.018 H=80 */
+    --luxe-ivory: 0.968 0.018 80;
+    /* Ivory border #D8BE6A → L=0.79 C=0.1 H=82 */
+    --luxe-ivory-border: 0.79 0.1 82;
+
+    /* shadcn tokens — light mode (white UI for product cards / admin) */
+    --background: 1 0 0;
+    --foreground: 0.145 0 0;
+    --card: 0.968 0.018 80;
+    --card-foreground: 0.145 0 0;
+    --popover: 1 0 0;
+    --popover-foreground: 0.145 0 0;
+    --primary: 0.737 0.148 82.5;
+    --primary-foreground: 0.14 0 0;
+    --secondary: 0.97 0 0;
+    --secondary-foreground: 0.205 0 0;
+    --muted: 0.97 0 0;
+    --muted-foreground: 0.556 0 0;
+    --accent: 0.97 0 0;
+    --accent-foreground: 0.205 0 0;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.922 0 0;
+    --input: 0.922 0 0;
+    --ring: 0.737 0.148 82.5;
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.14 0 0;
+    --sidebar-foreground: 0.95 0.012 78;
+    --sidebar-primary: 0.737 0.148 82.5;
+    --sidebar-primary-foreground: 0.14 0 0;
+    --sidebar-accent: 0.2 0 0;
+    --sidebar-accent-foreground: 0.95 0.012 78;
+    --sidebar-border: 0.25 0 0;
+    --sidebar-ring: 0.737 0.148 82.5;
+  }
+
+  .dark {
+    --background: 0.14 0 0;
+    --foreground: 0.95 0.012 78;
+    --card: 0.18 0 0;
+    --card-foreground: 0.95 0.012 78;
+    --popover: 0.18 0 0;
+    --popover-foreground: 0.95 0.012 78;
+    --primary: 0.737 0.148 82.5;
+    --primary-foreground: 0.14 0 0;
+    --secondary: 0.22 0 0;
+    --secondary-foreground: 0.95 0.012 78;
+    --muted: 0.22 0 0;
+    --muted-foreground: 0.73 0.015 72;
+    --accent: 0.25 0 0;
+    --accent-foreground: 0.95 0.012 78;
+    --destructive: 0.704 0.191 22.216;
+    --destructive-foreground: 0.95 0.012 78;
+    --border: 1 0 0 / 10%;
+    --input: 1 0 0 / 12%;
+    --ring: 0.737 0.148 82.5;
+    --chart-1: 0.737 0.148 82.5;
+    --chart-2: 0.696 0.17 162.48;
+    --chart-3: 0.769 0.188 70.08;
+    --chart-4: 0.627 0.265 303.9;
+    --chart-5: 0.645 0.246 16.439;
+    --sidebar: 0.12 0 0;
+    --sidebar-foreground: 0.95 0.012 78;
+    --sidebar-primary: 0.737 0.148 82.5;
+    --sidebar-primary-foreground: 0.14 0 0;
+    --sidebar-accent: 0.2 0 0;
+    --sidebar-accent-foreground: 0.95 0.012 78;
+    --sidebar-border: 1 0 0 / 10%;
+    --sidebar-ring: 0.737 0.148 82.5;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .text-gold {
+    color: oklch(var(--gold));
+  }
+  .bg-gold {
+    background-color: oklch(var(--gold));
+  }
+  .border-gold {
+    border-color: oklch(var(--gold));
+  }
+  .bg-luxe-dark {
+    background-color: oklch(var(--luxe-dark));
+  }
+  .bg-luxe-darker {
+    background-color: oklch(var(--luxe-darker));
+  }
+  .text-luxe-offwhite {
+    color: oklch(var(--luxe-offwhite));
+  }
+  .text-luxe-muted {
+    color: oklch(var(--luxe-muted));
+  }
+  .bg-luxe-ivory {
+    background-color: oklch(var(--luxe-ivory));
+  }
+  .border-luxe-ivory-border {
+    border-color: oklch(var(--luxe-ivory-border));
+  }
+
+  .btn-gold {
+    @apply bg-gold text-luxe-dark font-heading font-semibold tracking-wide transition-all duration-200;
+    background-color: oklch(var(--gold));
+    color: oklch(var(--luxe-dark));
+  }
+  .btn-gold:hover {
+    background-color: oklch(var(--gold-light));
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(212, 175, 55, 0.4);
+  }
+  .btn-gold:active {
+    transform: translateY(0);
+  }
+
+  .btn-gold-outline {
+    @apply font-heading font-semibold tracking-wide transition-all duration-200;
+    border: 1.5px solid oklch(var(--gold));
+    color: oklch(var(--gold));
+    background: transparent;
+  }
+  .btn-gold-outline:hover {
+    background-color: oklch(var(--gold) / 0.1);
+    transform: translateY(-2px);
+  }
+
+  .luxe-section-dark {
+    background-color: oklch(var(--luxe-dark));
+    color: oklch(var(--luxe-offwhite));
+  }
+
+  .product-card {
+    background-color: oklch(var(--luxe-ivory));
+    border: 1px solid oklch(var(--luxe-ivory-border));
+    border-radius: 0.75rem;
+    overflow: hidden;
+    transition: all 0.25s ease;
+  }
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+  }
+  .product-card:hover .product-image {
+    transform: scale(1.05);
+  }
+  .product-image {
+    transition: transform 0.4s ease;
+  }
+
+  .section-heading {
+    @apply font-heading font-bold tracking-widest uppercase;
+    color: oklch(var(--gold));
+    letter-spacing: 0.1em;
+  }
+
+  .nav-link {
+    @apply font-body text-sm font-medium transition-colors duration-200;
+    color: oklch(var(--luxe-muted));
+  }
+  .nav-link:hover {
+    color: oklch(var(--gold));
+  }
+  .nav-link.active {
+    color: oklch(var(--gold));
+  }
+}

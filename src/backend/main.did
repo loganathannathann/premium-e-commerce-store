@@ -1,0 +1,108 @@
+type _CaffeineStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _CaffeineStorageRefillInformation = record {
+                                           proposed_top_up_amount: opt nat;};
+type _CaffeineStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserProfile = 
+ record {
+   createdAt: int;
+   displayName: text;
+   email: text;
+   "principal": principal;
+ };
+type ShippingAddress = 
+ record {
+   address: text;
+   city: text;
+   country: text;
+   email: text;
+   name: text;
+   phone: text;
+ };
+type Review = 
+ record {
+   comment: text;
+   createdAt: int;
+   id: nat;
+   productId: nat;
+   rating: nat;
+   userId: principal;
+ };
+type Product = 
+ record {
+   category: text;
+   createdAt: int;
+   description: text;
+   id: nat;
+   imageUrl: text;
+   inventoryCount: nat;
+   isFeatured: bool;
+   name: text;
+   price: nat;
+ };
+type OrderItem = 
+ record {
+   priceAtPurchase: nat;
+   productId: nat;
+   quantity: nat;
+ };
+type Order = 
+ record {
+   createdAt: int;
+   id: nat;
+   items: vec OrderItem;
+   shipping: ShippingAddress;
+   status: text;
+   totalAmount: nat;
+   userId: principal;
+ };
+service : {
+  _caffeineStorageBlobIsLive: (hash: blob) -> (bool) query;
+  _caffeineStorageBlobsToDelete: () -> (vec blob) query;
+  _caffeineStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _caffeineStorageCreateCertificate: (blobHash: text) ->
+   (_CaffeineStorageCreateCertificateResult);
+  _caffeineStorageRefillCashier: (refillInformation:
+   opt _CaffeineStorageRefillInformation) -> (_CaffeineStorageRefillResult);
+  _caffeineStorageUpdateGatewayPrincipals: () -> ();
+  _initializeAccessControlWithSecret: (userSecret: text) -> ();
+  addReview: (productId: nat, rating: nat, comment: text) -> (nat);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  cancelOrder: (orderId: nat) -> (bool);
+  createProduct: (name: text, description: text, price: nat, imageUrl: 
+   text, category: text, inventoryCount: nat, isFeatured: bool) -> (nat);
+  deleteProduct: (id: nat) -> (bool);
+  getAllOrders: () -> (vec Order) query;
+  getAllUsers: () -> (vec UserProfile) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getFeaturedProducts: () -> (vec Product) query;
+  getMyOrders: () -> (vec Order) query;
+  getMyProfile: () -> (opt UserProfile) query;
+  getNewsletterSubscribers: () -> (vec text) query;
+  getProduct: (id: nat) -> (opt Product) query;
+  getProductReviews: (productId: nat) -> (vec Review) query;
+  getProducts: () -> (vec Product) query;
+  getProductsByCategory: (category: text) -> (vec Product) query;
+  isCallerAdmin: () -> (bool) query;
+  placeOrder: (items: vec OrderItem, shipping: ShippingAddress) -> (nat);
+  registerUser: (displayName: text, email: text) -> ();
+  searchProducts: (searchQuery: text) -> (vec Product) query;
+  subscribeNewsletter: (email: text) -> ();
+  updateOrderStatus: (orderId: nat, status: text) -> (bool);
+  updateProduct: (id: nat, name: text, description: text, price: nat,
+   imageUrl: text, category: text, inventoryCount: nat, isFeatured: bool) ->
+   (bool);
+}
